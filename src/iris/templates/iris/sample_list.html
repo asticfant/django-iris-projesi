@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Iris Örnekleri{% endblock %}
+
+{% block content %}
+<h1>Iris Örnekleri</h1>
+<p>Toplam {{ samples|length }} örnek kayıtlı.</p>
+<p>
+    <a href="{% url 'iris:sample_create' %}">+ Yeni Örnek Ekle</a> |
+    <a href="{% url 'iris:sample_search' %}">Arama</a> |
+    <a href="{% url 'iris:csv_export' %}">CSV olarak indir</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Sepal Uzunluk</th>
+            <th>Sepal Genişlik</th>
+            <th>Petal Uzunluk</th>
+            <th>Petal Genişlik</th>
+            <th>Tür</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in samples %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.sepal_length|floatformat:1 }}</td>
+            <td>{{ s.sepal_width|floatformat:1 }}</td>
+            <td>{{ s.petal_length|floatformat:1 }}</td>
+            <td>{{ s.petal_width|floatformat:1 }}</td>
+            <td>{{ s.species.name }}</td>
+            <td>
+                <a href="{% url 'iris:sample_detail' s.pk %}">Detay</a>
+                <a href="{% url 'iris:sample_update' s.pk %}">Düzenle</a>
+                <a href="{% url 'iris:sample_delete' s.pk %}">Sil</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">Henüz örnek yok. <a href="{% url 'iris:csv_import' %}">CSV içe aktararak</a> başlayabilirsin.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

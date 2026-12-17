@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Örnek Arama{% endblock %}
+
+{% block content %}
+<h1>Örnek Arama</h1>
+<p>Doldurduğun tüm kriterler birlikte uygulanır (AND). Boş bıraktığın alanlar dikkate alınmaz.</p>
+
+<form method="get" action="{% url 'iris:sample_search' %}">
+    {{ form.as_p }}
+    <button type="submit">Ara</button>
+    <a href="{% url 'iris:sample_search' %}">Temizle</a>
+</form>
+
+{% if results is not None %}
+<h2>Sonuçlar ({{ results|length }} kayıt)</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Sepal Uzunluk</th>
+            <th>Sepal Genişlik</th>
+            <th>Petal Uzunluk</th>
+            <th>Petal Genişlik</th>
+            <th>Tür</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in results %}
+        <tr>
+            <td><a href="{% url 'iris:sample_detail' s.pk %}">{{ s.id }}</a></td>
+            <td>{{ s.sepal_length|floatformat:1 }}</td>
+            <td>{{ s.sepal_width|floatformat:1 }}</td>
+            <td>{{ s.petal_length|floatformat:1 }}</td>
+            <td>{{ s.petal_width|floatformat:1 }}</td>
+            <td>{{ s.species.name }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Bu kriterlere uyan örnek bulunamadı.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

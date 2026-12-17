@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Örnek #{{ sample.pk }}{% endblock %}
+
+{% block content %}
+<h1>Örnek #{{ sample.pk }}</h1>
+
+<h2>Ölçümler</h2>
+<ul>
+    <li>Sepal Uzunluk: {{ sample.sepal_length }} cm</li>
+    <li>Sepal Genişlik: {{ sample.sepal_width }} cm</li>
+    <li>Petal Uzunluk: {{ sample.petal_length }} cm</li>
+    <li>Petal Genişlik: {{ sample.petal_width }} cm</li>
+</ul>
+
+<h2>Tür: {{ sample.species.name }}</h2>
+{% if sample.species.image_path %}
+<img src="/static/{{ sample.species.image_path }}" alt="{{ sample.species.name }} görseli" width="300">
+{% endif %}
+<p><strong>{{ sample.species.common_name }}</strong> — {{ sample.species.native_region|default:"Bölge bilgisi yok" }}</p>
+<p>{{ sample.species.description|default:"Açıklama girilmemiş." }}</p>
+
+<h3>Kayıt bilgisi</h3>
+<p>Eklenme tarihi: {{ sample.created_at|date:"d.m.Y H:i" }}</p>
+
+<p>
+    <a href="{% url 'iris:sample_update' sample.pk %}">Düzenle</a> |
+    <a href="{% url 'iris:sample_delete' sample.pk %}">Sil</a> |
+    <a href="{% url 'iris:sample_list' %}">Listeye dön</a>
+</p>
+{% endblock %}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Iris Uygulaması{% endblock %}</title>
+    {# GEÇİCİ base.html: Kişi B tasarımlı sürümünü (harici CSS ile) bunun yerine koyacak. #}
+    {# Block isimleri (title, content) aynı kalmalı. #}
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{% url 'iris:sample_list' %}">Örnekler</a></li>
+                <li><a href="{% url 'iris:sample_create' %}">Yeni Örnek</a></li>
+                <li><a href="{% url 'iris:sample_search' %}">Arama</a></li>
+                <li><a href="{% url 'iris:csv_import' %}">CSV</a></li>
+                <li><a href="/api/">API</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="message-{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

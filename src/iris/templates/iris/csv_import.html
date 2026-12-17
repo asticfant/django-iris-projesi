@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}CSV İçe / Dışa Aktarma{% endblock %}
+
+{% block content %}
+<h1>CSV İçe / Dışa Aktarma</h1>
+
+<h2>İçe Aktar</h2>
+<p>Beklenen format (başlık satırı isteğe bağlı):</p>
+<ol>
+    <li>sepal_length</li>
+    <li>sepal_width</li>
+    <li>petal_length</li>
+    <li>petal_width</li>
+    <li>tür adı (ör. Iris-setosa)</li>
+</ol>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">İçe Aktar</button>
+</form>
+
+<h2>Dışa Aktar</h2>
+<p>Veritabanında şu an {{ sample_count }} örnek var.</p>
+<p><a href="{% url 'iris:csv_export' %}">Tüm örnekleri CSV olarak indir</a></p>
+{% endblock %}

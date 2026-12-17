@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Örneği Sil{% endblock %}
+
+{% block content %}
+<h1>Örneği Sil</h1>
+<p><strong>Örnek #{{ sample.pk }} ({{ sample.species.name }})</strong> kaydını silmek istediğine emin misin? Bu işlem geri alınamaz.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Evet, sil</button>
+    <a href="{% url 'iris:sample_detail' sample.pk %}">Vazgeç</a>
+</form>
+{% endblock %}
