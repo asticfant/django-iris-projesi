@@ -2,6 +2,7 @@ import csv
 import io
 
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required, permission_required
 from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -14,16 +15,20 @@ from .models import IrisSample, IrisSpecies
 # CRUD (Kriter 3) - her işlem için ayrı sayfa
 # ---------------------------------------------------------------------------
 
+@login_required
 def sample_list(request):
     samples = IrisSample.objects.select_related("species").all()
     return render(request, "iris/sample_list.html", {"samples": samples})
 
 
+@login_required
 def sample_detail(request, pk):
     sample = get_object_or_404(IrisSample.objects.select_related("species"), pk=pk)
     return render(request, "iris/sample_detail.html", {"sample": sample})
 
 
+@login_required
+@permission_required("iris.add_irissample", raise_exception=True)
 def sample_create(request):
     if request.method == "POST":
         form = IrisSampleForm(request.POST)
@@ -35,7 +40,8 @@ def sample_create(request):
         form = IrisSampleForm()
     return render(request, "iris/sample_form.html", {"form": form, "title": "Yeni Örnek Ekle"})
 
-
+@login_required
+@permission_required("iris.change_irissample", raise_exception=True)
 def sample_update(request, pk):
     sample = get_object_or_404(IrisSample, pk=pk)
     if request.method == "POST":
@@ -49,7 +55,8 @@ def sample_update(request, pk):
     return render(request, "iris/sample_form.html",
                   {"form": form, "title": f"Örnek #{sample.pk} Düzenle", "sample": sample})
 
-
+@login_required
+@permission_required("iris.delete_irissample", raise_exception=True)
 def sample_delete(request, pk):
     sample = get_object_or_404(IrisSample, pk=pk)
     if request.method == "POST":
@@ -75,7 +82,7 @@ SEARCH_FILTERS = {
     "petal_width_max": "petal_width__lte",
 }
 
-
+@login_required
 def sample_search(request):
     form = SampleSearchForm(request.GET or None)
     results = None
@@ -98,7 +105,7 @@ def sample_search(request):
 
 CSV_HEADER = ["sepal_length", "sepal_width", "petal_length", "petal_width", "species"]
 
-
+@login_required
 def csv_export(request):
     response = HttpResponse(content_type="text/csv; charset=utf-8")
     response["Content-Disposition"] = 'attachment; filename="iris_export.csv"'
@@ -117,7 +124,8 @@ def _is_number(text):
     except ValueError:
         return False
 
-
+@login_required
+@permission_required("iris.add_irissample", raise_exception=True)
 def csv_import(request):
     if request.method == "POST":
         form = CSVImportForm(request.POST, request.FILES)

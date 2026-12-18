@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'iris',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -117,6 +118,12 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
+LOGIN_URL = 'login'  # Kullanıcı giriş yapmamışsa yönlendirilecek URL
+LOGIN_REDIRECT_URL = 'home'  # Giriş yaptıktan sonra yönlendirilecek URL
+LOGOUT_REDIRECT_URL = 'login'  # Çıkış yaptıktan sonra yönlendirilecek URL
 
 
 # Email

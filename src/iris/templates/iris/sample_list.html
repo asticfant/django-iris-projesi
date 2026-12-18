@@ -6,7 +6,9 @@
 <h1>Iris Örnekleri</h1>
 <p>Toplam {{ samples|length }} örnek kayıtlı.</p>
 <p>
+    {% if perms.iris.add_irissample %}
     <a href="{% url 'iris:sample_create' %}">+ Yeni Örnek Ekle</a> |
+    {% endif %}
     <a href="{% url 'iris:sample_search' %}">Arama</a> |
     <a href="{% url 'iris:csv_export' %}">CSV olarak indir</a>
 </p>
@@ -34,13 +36,22 @@
             <td>{{ s.species.name }}</td>
             <td>
                 <a href="{% url 'iris:sample_detail' s.pk %}">Detay</a>
+                {% if perms.iris.change_irissample %}
                 <a href="{% url 'iris:sample_update' s.pk %}">Düzenle</a>
+                {% endif %}
+                {% if perms.iris.delete_irissample %}
                 <a href="{% url 'iris:sample_delete' s.pk %}">Sil</a>
+                {% endif %}
             </td>
         </tr>
         {% empty %}
         <tr>
-            <td colspan="7">Henüz örnek yok. <a href="{% url 'iris:csv_import' %}">CSV içe aktararak</a> başlayabilirsin.</td>
+            <td colspan="7">
+                Henüz örnek yok.
+                {% if perms.iris.add_irissample %}
+                <a href="{% url 'iris:csv_import' %}">CSV içe aktararak</a> başlayabilirsin.
+                {% endif %}
+            </td>
         </tr>
         {% endfor %}
     </tbody>

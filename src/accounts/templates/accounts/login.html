@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Giriş Yap{% endblock %}
+{% block content %}
+<div class="auth-card">
+    <h1>Giriş Yap</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <input type="submit" value="Giriş Yap">
+    </form>
+    <p><a href="{% url 'password_reset' %}">Şifremi unuttum</a></p>
+    <p>Hesabınız yok mu? <a href="{% url 'register' %}">Kayıt ol</a></p>
+</div>
+{% endblock %}

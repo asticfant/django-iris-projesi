@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ana Sayfa — Iris Portalı{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Iris Çiçek Veri Seti Portalı</h1>
+        <p>
+            Iris setosa, Iris versicolor ve Iris virginica türlerine ait çanak ve taç yaprak ölçümlerini
+            yönetebilir, filtreleyebilir ve CSV formatında dışa veya içe aktarabilirsiniz.
+        </p>
+        {% if not user.is_authenticated %}
+        <div class="hero-actions">
+            <a href="{% url 'login' %}" class="btn btn-primary">Giriş Yap</a>
+            <a href="{% url 'register' %}" class="btn btn-secondary">Kayıt Ol</a>
+        </div>
+        {% else %}
+        <div class="hero-actions">
+            <a href="{% url 'iris:sample_list' %}" class="btn btn-primary">Örnekleri Görüntüle</a>
+            <a href="{% url 'iris:sample_search' %}" class="btn btn-secondary">Arama Yap</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if user.is_authenticated %}
+<section class="section">
+    <h2>Genel Durum</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-value">{{ sample_count }}</span>
+            <span class="stat-label">Kayıtlı Örnek</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{ species_list|length }}</span>
+            <span class="stat-label">Iris Türü</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">
+                {% if user.is_superuser %}Admin{% elif user.groups.exists %}{{ user.groups.all|join:", " }}{% else %}Rol Yok{% endif %}
+            </span>
+            <span class="stat-label">Aktif Yetki</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Hızlı İşlemler</h2>
+    <div class="quick-grid">
+        <a href="{% url 'iris:sample_list' %}" class="quick-card">
+            <h3>Örnek Listesi</h3>
+            <p>Tüm çiçek ölçümlerini tabloda inceleyin ve detaylara gidin.</p>
+        </a>
+        <a href="{% url 'iris:sample_search' %}" class="quick-card">
+            <h3>Arama ve Filtre</h3>
+            <p>Tür ve ölçüm aralıklarına göre çoklu filtreleme yapın.</p>
+        </a>
+        <a href="{% url 'iris:csv_export' %}" class="quick-card">
+            <h3>CSV Dışa Aktar</h3>
+            <p>Mevcut tüm kayıtları CSV dosyası olarak indirin.</p>
+        </a>
+        {% if perms.iris.add_irissample %}
+        <a href="{% url 'iris:sample_create' %}" class="quick-card">
+            <h3>Yeni Örnek Ekle</h3>
+            <p>Veritabanına yeni bir çiçek ölçümü kaydedin.</p>
+        </a>
+        <a href="{% url 'iris:csv_import' %}" class="quick-card">
+            <h3>CSV İçe Aktar</h3>
+            <p>Toplu çiçek verisini CSV dosyasından yükleyin.</p>
+        </a>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<section class="section">
+    <h2>Iris Türleri</h2>
+    <div class="species-grid">
+        {% for sp in species_list %}
+        <article class="species-card">
+            {% if sp.image_path %}
+            <img src="{% static sp.image_path %}" alt="{{ sp.name }}" class="species-img">
+            {% else %}
+            <div class="species-placeholder">{{ sp.name }}</div>
+            {% endif %}
+            <div class="species-body">
+                <h3>{{ sp.name }}</h3>
+                <p class="species-subtitle">
+                    <strong>{{ sp.common_name }}</strong>
+                    {% if sp.native_region %} &middot; {{ sp.native_region }}{% endif %}
+                </p>
+                <p>{{ sp.description|default:"Bu tür için henüz açıklama eklenmemiş." }}</p>
+            </div>
+        </article>
+        {% empty %}
+        <p>Henüz kayıtlı bir Iris türü bulunmuyor.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

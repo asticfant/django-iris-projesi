@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Yetkisiz Erişim (403){% endblock %}
+
+{% block content %}
+<div class="error-card">
+    <h1>403 — Erişim Engellendi</h1>
+    <p>Bu sayfayı görüntüleme veya bu işlemi yapma yetkiniz bulunmuyor.</p>
+    <p>
+        <a href="{% url 'iris:sample_list' %}">Örnek listesine dön</a>
+    </p>
+</div>
+{% endblock %}

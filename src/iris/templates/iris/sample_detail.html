@@ -24,8 +24,12 @@
 <p>Eklenme tarihi: {{ sample.created_at|date:"d.m.Y H:i" }}</p>
 
 <p>
+    {% if perms.iris.change_irissample %}
     <a href="{% url 'iris:sample_update' sample.pk %}">Düzenle</a> |
+    {% endif %}
+    {% if perms.iris.delete_irissample %}
     <a href="{% url 'iris:sample_delete' sample.pk %}">Sil</a> |
+    {% endif %}
     <a href="{% url 'iris:sample_list' %}">Listeye dön</a>
 </p>
 {% endblock %}
