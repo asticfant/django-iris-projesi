@@ -19,6 +19,7 @@
                     <li><a href="{% url 'iris:sample_create' %}">Yeni Örnek</a></li>
                     {% endif %}
                     <li><a href="{% url 'iris:sample_search' %}">Arama</a></li>
+                    <li><a href="{% url 'ml:predict' %}">ML Tahmin</a></li>
                     <li><a href="{% url 'iris:csv_export' %}">CSV İndir</a></li>
                     {% if perms.iris.add_irissample %}
                     <li><a href="{% url 'iris:csv_import' %}">CSV İçe Aktar</a></li>
